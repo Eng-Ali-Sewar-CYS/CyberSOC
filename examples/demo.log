@@ -1,0 +1,6 @@
+Dec 25 00:00:00 demo sshd[42]: Failed password for invalid user demo from 192.0.2.10 port 50101 ssh2
+Dec 25 00:00:10 demo sshd[42]: Failed password for invalid user demo from 192.0.2.10 port 50102 ssh2
+Dec 25 00:00:20 demo sshd[42]: Failed password for invalid user demo from 192.0.2.10 port 50103 ssh2
+Dec 25 00:00:30 demo sshd[42]: Failed password for invalid user demo from 192.0.2.10 port 50104 ssh2
+Dec 25 00:00:40 demo sshd[42]: Failed password for invalid user demo from 192.0.2.10 port 50105 ssh2
+203.0.113.20 - - [25/Dec/2025:00:01:00 +0000] "GET /.env HTTP/1.1" 403 0

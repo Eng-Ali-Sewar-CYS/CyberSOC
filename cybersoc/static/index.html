@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberSOC — Security Operations</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div id="login" class="auth-shell">
+  <section class="login-panel">
+    <div class="brand"><span class="brandmark">C</span><div>CyberSOC<small>SECURITY OPERATIONS</small></div></div>
+    <h1>Sign in</h1><p class="muted">Access your local security operations workspace.</p>
+    <form id="loginForm">
+      <label>Username<input name="username" autocomplete="username" required maxlength="40"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button class="primary wide">Sign in</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+  </section>
+  <div class="login-info"><div class="signal"><span></span> LOCAL WORKSPACE</div><h2>Visibility across your security events.</h2><p>Collect, triage and investigate events from trusted sources in one operational console.</p></div>
+</div>
+<div id="workspace" hidden>
+ <aside class="sidebar">
+  <div class="brand"><span class="brandmark">C</span><div>CyberSOC<small>SECURITY OPERATIONS</small></div></div>
+  <nav id="nav" aria-label="Main navigation">
+    <button data-view="overview" class="active"><span class="nav-icon">◫</span> Overview</button>
+    <button data-view="events"><span class="nav-icon">≡</span> Events</button>
+    <button data-view="alerts"><span class="nav-icon">◈</span> Alerts</button>
+    <button data-view="incidents"><span class="nav-icon">▣</span> Incidents</button>
+    <button data-view="admin" id="adminNav" hidden><span class="nav-icon">⚙</span> Administration</button>
+  </nav>
+  <div class="side-bottom"><div class="signal"><span></span> Local instance</div><div id="account" class="muted"></div><button id="logout" class="ghost wide">Sign out</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div><div class="breadcrumb">Security Operations / <span id="crumb">Overview</span></div><h1 id="title">Overview</h1></div><div class="top-actions"><button id="refresh" class="ghost">↻ Refresh</button><button id="demo" class="primary">Load demo events</button></div></header>
+  <div id="feedback" role="status" hidden></div>
+  <section id="content" aria-live="polite"></section>
+  <footer>CyberSOC · Local deployment · All event times in UTC</footer>
+ </main>
+</div>
+<dialog id="modal"><div id="modalContent"></div></dialog>
+</body></html>
