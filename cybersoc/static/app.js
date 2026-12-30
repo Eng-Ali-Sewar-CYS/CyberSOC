@@ -1,6 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s);
-const state={user:null,view:"overview",request:0};
+const state={user:null,view:"overview",request:0,live:false,polling:false};
 const levels=["critical","high","medium","low","info"];
 const kinds=["auth_failure","auth_success","web_request","file_change","malware_detection","policy_violation","network_event","system_event"];
 const labels={overview:"Overview",events:"Events",alerts:"Alerts",incidents:"Incidents",admin:"Administration"};
@@ -108,7 +108,17 @@ async function overview(){
   for(let i=6;i>=0;i--){const dt=new Date();dt.setUTCDate(dt.getUTCDate()-i);const day=dt.toISOString().slice(0,10);trend.push([day.slice(5),days.get(day)||0])}
   const max=Math.max(1,...trend.map(x=>x[1]));
   const severityMax=Math.max(1,...counts.values());
+  const live=d.self_monitor;
+  state.live=!!live;
   return e("div",{},
+    live?panel("Live self-monitoring","Actual CyberSOC activity · separate from demo events · no external devices connected",
+      e("div",{class:"metrics"},
+        metric("LIVE EVENTS · 24H",live.events_24h,"Source: "+live.source),
+        metric("SUCCESSFUL SIGN-INS",live.signins,"Actual sign-in events"),
+        metric("FAILED SIGN-INS",live.failed_signins,"Three within five minutes trigger an alert","open"),
+        metric("DENIED REQUESTS",live.denials,"Rate-limited security records")),
+      e("p",{class:"muted"},"Last live event: "+formatTime(live.latest)+" · Refreshes every 15 seconds while this overview is open"),
+      button("View live events",async()=>{await setView("events");const q=$('#content input[name="q"]');if(q){q.value=live.source;q.form.requestSubmit();}})):null,
     e("div",{class:"metrics"},
       metric("EVENTS · 24 HOURS",d.events_24h,d.sources+" active sources"),
       metric("OPEN ALERTS",d.open_alerts,"Awaiting or in triage","open"),
@@ -236,3 +246,19 @@ $("#demo").addEventListener("click",task(async()=>{
 }));
 $("#logout").addEventListener("click",task(async()=>{await api("logout",{});showLogin()}));
 (async()=>{try{showWorkspace(await api("me"))}catch{showLogin()}})();
+
+// Poll only the visible live overview, without disturbing investigation forms.
+setInterval(async()=>{
+  if(!state.live||!state.user||state.view!=="overview"||document.hidden||state.polling)return;
+  if($("#modal").open)return;
+  const request=state.request;
+  state.polling=true;
+  try{
+    const content=await overview();
+    if(request===state.request&&state.user&&state.view==="overview"){
+      $("#content").replaceChildren(content);
+    }
+  }catch{
+    // A transient network error is retried on the next visible polling cycle.
+  }finally{state.polling=false;}
+},15000);
